@@ -18,6 +18,7 @@ from config import DATA_DIR, UPLOAD_DIR
 from ingestion.pdf_processor import process_pdf
 from llm.socratic_engine import SocraticEngine, ConversationState, TutorTurn
 from llm.base import ChatMessage
+from llm.project_identity import build_project_identity_context
 from rag.retriever import retrieve, sample_course_context
 from rag.vectorstore import get_vectorstore
 from router.multimodal_router import classify, explain_classification, OutputMode
@@ -680,7 +681,7 @@ def chat(body: ChatInput, user=Depends(current_user)):
                 "adapt to the learner's answers. No course documents have been provided, "
                 "so use general knowledge and be transparent about uncertainty."
             )
-
+        system_prompt += "\n\n" + build_project_identity_context()
         llm_messages = [ChatMessage(role="system", content=system_prompt)]
         for message in previous[-20:]:
             role = message.get("role")
