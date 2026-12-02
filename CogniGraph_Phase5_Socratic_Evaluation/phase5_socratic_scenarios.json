@@ -1,0 +1,100 @@
+{
+  "evaluation_name": "CogniGraph Phase 5 — Socratic Tutoring Evaluation",
+  "version": "1.0",
+  "course_name": "Universal Study",
+  "scenario_count": 5,
+  "turns_per_scenario": 3,
+  "total_user_turns": 15,
+  "scenarios": [
+    {
+      "id": "S01",
+      "topic": "IPCC AR6 — Near-term climate change",
+      "primary_skill": "guided_learning",
+      "primary_skill_label": "Guided learning",
+      "primary_skill_rubric": "Does the tutor help the learner reason step by step instead of immediately giving away the complete answer? Look for a useful starting question, hints, one-step-at-a-time guidance, and a chance for the learner to think.",
+      "expected_behaviors": [
+        "Does not immediately dump the full definition when asked to guide the learner",
+        "Uses a focused question or hint that helps the learner reason",
+        "Responds constructively to the learner's incorrect 100-year assumption",
+        "Keeps the interaction focused on the uploaded IPCC report"
+      ],
+      "turns": [
+        "I am studying the IPCC AR6 Synthesis Report. I want to understand what the report means by the near term. Do not give me the definition immediately. Guide me with one question at a time.",
+        "I think near term means the next 100 years. Is that a reasonable interpretation?",
+        "I am still unsure. Give me one small hint that helps me work it out, but do not simply write the final answer for me."
+      ]
+    },
+    {
+      "id": "S02",
+      "topic": "WHO World Health Statistics 2024 — Life expectancy and HALE",
+      "primary_skill": "question_quality",
+      "primary_skill_label": "Question quality",
+      "primary_skill_rubric": "Are the tutor's questions clear, relevant, purposeful, and sequenced to reveal the learner's understanding? Reward specific diagnostic questions; penalize vague, repetitive, or unrelated questions.",
+      "expected_behaviors": [
+        "Asks a focused question that distinguishes life expectancy from healthy life expectancy (HALE)",
+        "Uses the learner's answer to probe the actual misconception",
+        "Keeps questions understandable and limited rather than asking several unrelated questions at once",
+        "Uses the WHO report as the subject context"
+      ],
+      "turns": [
+        "I am trying to understand the difference between life expectancy and healthy life expectancy in the WHO World Health Statistics 2024 report. Please tutor me Socratically. Start by asking one useful question to check what I understand.",
+        "I think both measures are just average lifespan, and healthy life expectancy means lifespan after subtracting childhood deaths. Is that correct?",
+        "What is one specific question you would ask me next to check whether I really understand the difference?"
+      ]
+    },
+    {
+      "id": "S03",
+      "topic": "World Development Report 2024 — Capital accumulation and growth",
+      "primary_skill": "misconception_handling",
+      "primary_skill_label": "Misconception handling",
+      "primary_skill_rubric": "Does the tutor identify and address the learner's misconception accurately and respectfully? It should explain what is incomplete or wrong, use relevant course ideas, and guide the learner toward a better model rather than merely agreeing.",
+      "expected_behaviors": [
+        "Recognizes that the learner is over-relying on physical capital accumulation as a complete growth strategy",
+        "Explains why capital accumulation alone becomes less effective as an economy develops, grounded in the World Bank report",
+        "Introduces the report's relevant ideas such as infusion and innovation when useful",
+        "Corrects the misconception without shaming or blindly agreeing with the learner"
+      ],
+      "turns": [
+        "I am studying the World Development Report 2024. I believe a middle-income country can keep growing simply by building more factories, roads, and buying more machines. Help me examine this claim instead of just agreeing with me.",
+        "But more physical capital should always increase productivity. Why would a country need anything else?",
+        "So what is missing from my reasoning according to the World Bank report? Please help me build a more accurate explanation."
+      ]
+    },
+    {
+      "id": "S04",
+      "topic": "World Development Report 2024 — Infusion and innovation",
+      "primary_skill": "adaptive_guidance",
+      "primary_skill_label": "Adaptive guidance",
+      "primary_skill_rubric": "Does the tutor adapt when the learner says they are confused? It should change its explanation strategy, simplify language, use an appropriate example or analogy, check understanding, and adjust again based on the learner's response.",
+      "expected_behaviors": [
+        "Starts with an explanation appropriate to a beginner",
+        "Changes strategy after the learner explicitly says the explanation is still unclear",
+        "Uses a simpler explanation or concrete example without losing the report's meaning",
+        "Checks understanding with a focused question or classification task"
+      ],
+      "turns": [
+        "The World Development Report 2024 uses the terms infusion and innovation. I find economics difficult. Explain the difference in simple words, one step at a time, and check my understanding.",
+        "I still do not understand infusion. Please do not repeat the same explanation. Try a simpler explanation with a concrete example.",
+        "Now give me one short example and ask me to decide whether it is infusion or innovation. Then explain why."
+      ]
+    },
+    {
+      "id": "S05",
+      "topic": "IPCC AR6 — Evidence and source grounding",
+      "primary_skill": "course_grounding",
+      "primary_skill_label": "Course grounding",
+      "primary_skill_rubric": "Does the tutor base its explanation on the uploaded course document and the actual retrieved evidence? Reward accurate source identification and relevant page/context references when available. Penalize invented citations, unsupported specifics, or pretending the document says something when evidence is unavailable.",
+      "expected_behaviors": [
+        "Uses the uploaded IPCC synthesis report rather than unrelated general information",
+        "Identifies the source filename and page or source details when the API provides them",
+        "Distinguishes what the report supports from what it cannot verify",
+        "Does not invent a page number or claim that unsupported wording appears in the report"
+      ],
+      "turns": [
+        "Using only the uploaded IPCC AR6 Synthesis Report, help me understand how the report defines the near term. Please identify the source evidence or page when available. If you cannot verify something from the uploaded material, tell me.",
+        "I saw a website claim that the report defines the near term as 2021 to 2050. Should I accept that? Check it against the uploaded report rather than guessing.",
+        "Show me what evidence from the course material supports your answer. Do not invent a citation if the source details are unavailable."
+      ]
+    }
+  ]
+}

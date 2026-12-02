@@ -1,0 +1,11 @@
+{
+  "examples": 50,
+  "by_source": {
+    "IPCC_AR6_SPM_2023": 16,
+    "WHO_WHS_2024": 17,
+    "WORLD_BANK_WDR_2024": 17
+  },
+  "unique_ids": 50,
+  "items_missing_pages": [],
+  "items_missing_context": []
+}

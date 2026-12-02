@@ -25,6 +25,7 @@ from typing import List
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
+from llm.project_identity import build_project_identity_context
 
 from config import CONFIG
 from llm.base import LLMBrain
@@ -507,7 +508,11 @@ class SocraticEngine:
                     "so rather than guessing."
                 )
 
-        system_prompt = system_prompt + "\n\n" + CENTRAL_TUTOR_SYSTEM_PROMPT
+        system_prompt = (
+        system_prompt
+        + "\n\n" + CENTRAL_TUTOR_SYSTEM_PROMPT
+        + "\n\n" + build_project_identity_context()
+            )
         if tutoring_prompt:
             system_prompt += "\n\n" + tutoring_prompt
 
@@ -579,7 +584,11 @@ class SocraticEngine:
                     "summarize unrelated material or create charts unless requested."
                 )
 
-            summary_system = summary_system + "\n\n" + CENTRAL_TUTOR_SYSTEM_PROMPT
+            summary_system = (
+            summary_system
+            + "\n\n" + CENTRAL_TUTOR_SYSTEM_PROMPT
+            + "\n\n" + build_project_identity_context()
+                )
             if tutoring_prompt:
                 summary_system += "\n\n" + tutoring_prompt
             summary_system += (

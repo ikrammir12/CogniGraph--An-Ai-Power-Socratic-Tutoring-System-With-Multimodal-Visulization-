@@ -1,0 +1,6 @@
+scenario_id,primary_skill,primary_skill_score_1_to_5,overall_tutoring_score_1_to_5,notes,reviewer
+S01,Guided learning,,,,
+S02,Question quality,,,,
+S03,Misconception handling,,,,
+S04,Adaptive guidance,,,,
+S05,Course grounding,,,,

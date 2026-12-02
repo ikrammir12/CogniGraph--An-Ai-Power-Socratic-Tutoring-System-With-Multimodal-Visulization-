@@ -1,0 +1,359 @@
+{
+  "dataset_name": "CogniGraph Non-AI Cross-Domain RAG Evaluation Dataset",
+  "version": "1.0",
+  "created": "2026-11-25",
+  "total_questions": 50,
+  "purpose": "Blind question set. Send only each question to CogniGraph; do not expose the separate reference_answers.json file to the chatbot.",
+  "questions": [
+    {
+      "id": "Q001",
+      "topic": "Climate science",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question": "What is the purpose and scope of the IPCC AR6 Synthesis Report?"
+    },
+    {
+      "id": "Q002",
+      "topic": "Climate science",
+      "difficulty": "easy",
+      "question_type": "fact",
+      "question": "According to the IPCC, what is the principal cause of the observed global warming?"
+    },
+    {
+      "id": "Q003",
+      "topic": "Climate science",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "How much warmer was global surface temperature in 2011–2020 than in 1850–1900?"
+    },
+    {
+      "id": "Q004",
+      "topic": "Climate science",
+      "difficulty": "medium",
+      "question_type": "comparison",
+      "question": "How did the reported temperature increase over land compare with the increase over the ocean in 2011–2020?"
+    },
+    {
+      "id": "Q005",
+      "topic": "Climate science",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "What did the IPCC report about the atmospheric CO₂ concentration in 2019 compared with the previous two million years?"
+    },
+    {
+      "id": "Q006",
+      "topic": "Climate science",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "What proportion of historical cumulative net CO₂ emissions from 1850 to 2019 occurred before 1990 and from 1990 to 2019?"
+    },
+    {
+      "id": "Q007",
+      "topic": "Climate impacts",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "How did flood-, drought- and storm-related human mortality in highly vulnerable regions compare with very-low-vulnerability regions during 2010–2020?"
+    },
+    {
+      "id": "Q008",
+      "topic": "Climate impacts",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "Approximately how many people live in contexts that are highly vulnerable to climate change?"
+    },
+    {
+      "id": "Q009",
+      "topic": "Climate impacts",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "What examples does the report give of climate-related ecosystem changes that may be approaching irreversibility?"
+    },
+    {
+      "id": "Q010",
+      "topic": "Climate impacts",
+      "difficulty": "easy",
+      "question_type": "fact",
+      "question": "How has climate change affected food and water security according to the IPCC?"
+    },
+    {
+      "id": "Q011",
+      "topic": "Climate impacts",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "What share of the world’s population experiences severe water scarcity for at least part of the year, according to the report?"
+    },
+    {
+      "id": "Q012",
+      "topic": "Climate impacts",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "Which health impacts associated with climate change does the report identify?"
+    },
+    {
+      "id": "Q013",
+      "topic": "Climate impacts",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "Which five greenhouse-gas emissions scenarios are used in the IPCC figure for future temperature projections?"
+    },
+    {
+      "id": "Q014",
+      "topic": "Climate policy",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question": "How does the IPCC define the near term in this synthesis report?"
+    },
+    {
+      "id": "Q015",
+      "topic": "Climate adaptation",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "Name four examples of effective climate-adaptation options listed by the IPCC."
+    },
+    {
+      "id": "Q016",
+      "topic": "Climate adaptation",
+      "difficulty": "hard",
+      "question_type": "multi-hop",
+      "question": "What barriers to adaptation does the IPCC identify, and what does it say about adaptation finance?"
+    },
+    {
+      "id": "Q017",
+      "topic": "Public health",
+      "difficulty": "easy",
+      "question_type": "definition",
+      "question": "What is the scope of the WHO World Health Statistics 2024 report?"
+    },
+    {
+      "id": "Q018",
+      "topic": "Public health",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "What subjects are covered by the four chapters of World Health Statistics 2024?"
+    },
+    {
+      "id": "Q019",
+      "topic": "Life expectancy",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "To what levels had global life expectancy and healthy life expectancy (HALE) returned by 2020?"
+    },
+    {
+      "id": "Q020",
+      "topic": "Life expectancy",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "What were global life expectancy and healthy life expectancy in 2021 according to the report?"
+    },
+    {
+      "id": "Q021",
+      "topic": "Life expectancy",
+      "difficulty": "medium",
+      "question_type": "comparison",
+      "question": "Which WHO regions experienced the largest declines in life expectancy and HALE between 2019 and 2021?"
+    },
+    {
+      "id": "Q022",
+      "topic": "Life expectancy",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "Which WHO region experienced the smallest impact on life expectancy and HALE during the first two pandemic years?"
+    },
+    {
+      "id": "Q023",
+      "topic": "Mortality patterns",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "What share of all global deaths was attributed to noncommunicable diseases (NCDs) in 2019 and 2021?"
+    },
+    {
+      "id": "Q024",
+      "topic": "Mortality patterns",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "How did the global share of deaths from communicable diseases change during the COVID-19 pandemic?"
+    },
+    {
+      "id": "Q025",
+      "topic": "Mortality patterns",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "How many deaths did COVID-19 cause globally in 2020 and 2021 in the WHO report’s estimates?"
+    },
+    {
+      "id": "Q026",
+      "topic": "SDG progress",
+      "difficulty": "hard",
+      "question_type": "multi-hop",
+      "question": "What does the report say about progress on the 53 health-related SDG indicators at the midpoint toward 2030?"
+    },
+    {
+      "id": "Q027",
+      "topic": "Maternal health",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "How did the global maternal mortality ratio change between 2000, 2015 and 2020?"
+    },
+    {
+      "id": "Q028",
+      "topic": "Malaria",
+      "difficulty": "hard",
+      "question_type": "multi-hop",
+      "question": "How did the global malaria incidence rate change from 2000 to 2022, and what was the 2022 rate expected to be on track for the 2030 strategy targets?"
+    },
+    {
+      "id": "Q029",
+      "topic": "Malaria",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "Which malaria vaccines and implementation milestones does the report describe?"
+    },
+    {
+      "id": "Q030",
+      "topic": "Nutrition",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "How many children under five were estimated to be affected by stunting, wasting and overweight globally in 2022?"
+    },
+    {
+      "id": "Q031",
+      "topic": "Nutrition",
+      "difficulty": "medium",
+      "question_type": "comparison",
+      "question": "How did global stunting and wasting prevalence among children under five change from 1990 to 2022?"
+    },
+    {
+      "id": "Q032",
+      "topic": "Nutrition",
+      "difficulty": "medium",
+      "question_type": "comparison",
+      "question": "How did the global number of adults living with obesity and underweight change between 1990 and 2022?"
+    },
+    {
+      "id": "Q033",
+      "topic": "Nutrition",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "What difference in global adult obesity prevalence between women and men did WHO report for 2022?"
+    },
+    {
+      "id": "Q034",
+      "topic": "Development economics",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "How many countries did the World Bank classify as middle-income in the 2024 report, and what annual income-per-capita range did it use?"
+    },
+    {
+      "id": "Q035",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "What shares of global economic activity, extreme poverty and CO₂ emissions were associated with middle-income countries in the report overview?"
+    },
+    {
+      "id": "Q036",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "At approximately what level of income relative to the United States does the report say growth commonly begins to decelerate and plateau?"
+    },
+    {
+      "id": "Q037",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "reasoning",
+      "question": "Why does a strategy based mainly on capital accumulation become less effective as a country reaches middle-income status?"
+    },
+    {
+      "id": "Q038",
+      "topic": "Development economics",
+      "difficulty": "easy",
+      "question_type": "list",
+      "question": "What are the three elements of the World Bank report’s 3i development strategy?"
+    },
+    {
+      "id": "Q039",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "definition",
+      "question": "In the World Development Report 2024 framework, what does technology infusion mean?"
+    },
+    {
+      "id": "Q040",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "comparison",
+      "question": "How does the report distinguish infusion from innovation?"
+    },
+    {
+      "id": "Q041",
+      "topic": "Development economics",
+      "difficulty": "hard",
+      "question_type": "multi-hop",
+      "question": "How should the policy mix change as a country moves from low income to lower-middle income and then upper-middle income?"
+    },
+    {
+      "id": "Q042",
+      "topic": "Development economics",
+      "difficulty": "easy",
+      "question_type": "numeric",
+      "question": "How many economies moved from middle-income to high-income status between 1990 and 2021, according to the report?"
+    },
+    {
+      "id": "Q043",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "numeric",
+      "question": "Since 1970, how high has the median income per capita of middle-income countries risen relative to the US level?"
+    },
+    {
+      "id": "Q044",
+      "topic": "Development economics",
+      "difficulty": "medium",
+      "question_type": "reasoning",
+      "question": "Why does the report argue that middle-income countries matter to global development beyond their own populations?"
+    },
+    {
+      "id": "Q045",
+      "topic": "Economic growth",
+      "difficulty": "medium",
+      "question_type": "definition",
+      "question": "What is meant by creative destruction in the report’s discussion of economic growth?"
+    },
+    {
+      "id": "Q046",
+      "topic": "Economic growth",
+      "difficulty": "medium",
+      "question_type": "comparison",
+      "question": "What roles can established firms (incumbents) and new entrants play in creating economic value?"
+    },
+    {
+      "id": "Q047",
+      "topic": "Economic policy",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "Which measures does the report recommend using instead of relying only on firm size, income inequality and energy sources when assessing structural efficiency?"
+    },
+    {
+      "id": "Q048",
+      "topic": "Economic policy",
+      "difficulty": "medium",
+      "question_type": "list",
+      "question": "What major headwinds does the report identify for middle-income economies?"
+    },
+    {
+      "id": "Q049",
+      "topic": "Economic policy",
+      "difficulty": "hard",
+      "question_type": "multi-hop",
+      "question": "What does the report recommend to help middle-income countries reward merit and use talent, capital and energy more efficiently?"
+    },
+    {
+      "id": "Q050",
+      "topic": "Economic policy",
+      "difficulty": "hard",
+      "question_type": "multi-hop",
+      "question": "How does the report suggest middle-income countries can use climate and energy crises as an opportunity for development?"
+    }
+  ]
+}

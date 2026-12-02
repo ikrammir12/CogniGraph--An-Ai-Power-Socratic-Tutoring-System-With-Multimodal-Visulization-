@@ -1,0 +1,23 @@
+{
+  "questions": 50,
+  "top_k": 5,
+  "document_level": {
+    "hit_rate_at_k": 1.0,
+    "precision_at_k": 0.968,
+    "mrr": 1.0,
+    "interpretation": "A chunk counts as relevant when it comes from the expected source PDF, regardless of page. This is a coarse document-level measure."
+  },
+  "page_level": {
+    "hit_rate_at_k": 0.06,
+    "precision_at_k": 0.016,
+    "recall_at_k": 0.0408,
+    "mrr": 0.03,
+    "production_context_hit_rate_at_k": 0.06,
+    "interpretation": "A chunk counts as relevant when both its source PDF and its mapped printed page match the answer key. Recall is calculated over unique reference pages per question."
+  },
+  "limitations": [
+    "Page-level scores are only valid if the printed-page to PDF-page offsets are correct.",
+    "Page overlap is a reproducible relevance proxy, not a substitute for human chunk-level relevance judgments.",
+    "The raw top-k ranking is measured before CogniGraph's relevance-threshold filter; production_context_hit_rate shows whether a page-relevant result survives that filter."
+  ]
+}

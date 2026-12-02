@@ -1,0 +1,51 @@
+﻿id,topic,difficulty,question_type,question
+Q001,Climate science,easy,definition,What is the purpose and scope of the IPCC AR6 Synthesis Report?
+Q002,Climate science,easy,fact,"According to the IPCC, what is the principal cause of the observed global warming?"
+Q003,Climate science,easy,numeric,How much warmer was global surface temperature in 2011–2020 than in 1850–1900?
+Q004,Climate science,medium,comparison,How did the reported temperature increase over land compare with the increase over the ocean in 2011–2020?
+Q005,Climate science,medium,numeric,What did the IPCC report about the atmospheric CO₂ concentration in 2019 compared with the previous two million years?
+Q006,Climate science,medium,numeric,What proportion of historical cumulative net CO₂ emissions from 1850 to 2019 occurred before 1990 and from 1990 to 2019?
+Q007,Climate impacts,medium,numeric,"How did flood-, drought- and storm-related human mortality in highly vulnerable regions compare with very-low-vulnerability regions during 2010–2020?"
+Q008,Climate impacts,easy,numeric,Approximately how many people live in contexts that are highly vulnerable to climate change?
+Q009,Climate impacts,medium,list,What examples does the report give of climate-related ecosystem changes that may be approaching irreversibility?
+Q010,Climate impacts,easy,fact,How has climate change affected food and water security according to the IPCC?
+Q011,Climate impacts,medium,numeric,"What share of the world’s population experiences severe water scarcity for at least part of the year, according to the report?"
+Q012,Climate impacts,medium,list,Which health impacts associated with climate change does the report identify?
+Q013,Climate impacts,medium,list,Which five greenhouse-gas emissions scenarios are used in the IPCC figure for future temperature projections?
+Q014,Climate policy,easy,definition,How does the IPCC define the near term in this synthesis report?
+Q015,Climate adaptation,medium,list,Name four examples of effective climate-adaptation options listed by the IPCC.
+Q016,Climate adaptation,hard,multi-hop,"What barriers to adaptation does the IPCC identify, and what does it say about adaptation finance?"
+Q017,Public health,easy,definition,What is the scope of the WHO World Health Statistics 2024 report?
+Q018,Public health,medium,list,What subjects are covered by the four chapters of World Health Statistics 2024?
+Q019,Life expectancy,easy,numeric,To what levels had global life expectancy and healthy life expectancy (HALE) returned by 2020?
+Q020,Life expectancy,easy,numeric,What were global life expectancy and healthy life expectancy in 2021 according to the report?
+Q021,Life expectancy,medium,comparison,Which WHO regions experienced the largest declines in life expectancy and HALE between 2019 and 2021?
+Q022,Life expectancy,easy,numeric,Which WHO region experienced the smallest impact on life expectancy and HALE during the first two pandemic years?
+Q023,Mortality patterns,medium,numeric,What share of all global deaths was attributed to noncommunicable diseases (NCDs) in 2019 and 2021?
+Q024,Mortality patterns,medium,numeric,How did the global share of deaths from communicable diseases change during the COVID-19 pandemic?
+Q025,Mortality patterns,easy,numeric,How many deaths did COVID-19 cause globally in 2020 and 2021 in the WHO report’s estimates?
+Q026,SDG progress,hard,multi-hop,What does the report say about progress on the 53 health-related SDG indicators at the midpoint toward 2030?
+Q027,Maternal health,medium,numeric,"How did the global maternal mortality ratio change between 2000, 2015 and 2020?"
+Q028,Malaria,hard,multi-hop,"How did the global malaria incidence rate change from 2000 to 2022, and what was the 2022 rate expected to be on track for the 2030 strategy targets?"
+Q029,Malaria,medium,list,Which malaria vaccines and implementation milestones does the report describe?
+Q030,Nutrition,easy,numeric,"How many children under five were estimated to be affected by stunting, wasting and overweight globally in 2022?"
+Q031,Nutrition,medium,comparison,How did global stunting and wasting prevalence among children under five change from 1990 to 2022?
+Q032,Nutrition,medium,comparison,How did the global number of adults living with obesity and underweight change between 1990 and 2022?
+Q033,Nutrition,medium,numeric,What difference in global adult obesity prevalence between women and men did WHO report for 2022?
+Q034,Development economics,easy,numeric,"How many countries did the World Bank classify as middle-income in the 2024 report, and what annual income-per-capita range did it use?"
+Q035,Development economics,medium,numeric,"What shares of global economic activity, extreme poverty and CO₂ emissions were associated with middle-income countries in the report overview?"
+Q036,Development economics,medium,numeric,At approximately what level of income relative to the United States does the report say growth commonly begins to decelerate and plateau?
+Q037,Development economics,medium,reasoning,Why does a strategy based mainly on capital accumulation become less effective as a country reaches middle-income status?
+Q038,Development economics,easy,list,What are the three elements of the World Bank report’s 3i development strategy?
+Q039,Development economics,medium,definition,"In the World Development Report 2024 framework, what does technology infusion mean?"
+Q040,Development economics,medium,comparison,How does the report distinguish infusion from innovation?
+Q041,Development economics,hard,multi-hop,How should the policy mix change as a country moves from low income to lower-middle income and then upper-middle income?
+Q042,Development economics,easy,numeric,"How many economies moved from middle-income to high-income status between 1990 and 2021, according to the report?"
+Q043,Development economics,medium,numeric,"Since 1970, how high has the median income per capita of middle-income countries risen relative to the US level?"
+Q044,Development economics,medium,reasoning,Why does the report argue that middle-income countries matter to global development beyond their own populations?
+Q045,Economic growth,medium,definition,What is meant by creative destruction in the report’s discussion of economic growth?
+Q046,Economic growth,medium,comparison,What roles can established firms (incumbents) and new entrants play in creating economic value?
+Q047,Economic policy,medium,list,"Which measures does the report recommend using instead of relying only on firm size, income inequality and energy sources when assessing structural efficiency?"
+Q048,Economic policy,medium,list,What major headwinds does the report identify for middle-income economies?
+Q049,Economic policy,hard,multi-hop,"What does the report recommend to help middle-income countries reward merit and use talent, capital and energy more efficiently?"
+Q050,Economic policy,hard,multi-hop,How does the report suggest middle-income countries can use climate and energy crises as an opportunity for development?

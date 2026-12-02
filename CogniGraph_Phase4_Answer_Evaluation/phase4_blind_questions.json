@@ -1,0 +1,83 @@
+{
+  "dataset_name": "CogniGraph Phase 4 Answer Generation Evaluation - Blind Questions",
+  "version": "1.0",
+  "total_questions": 15,
+  "instructions": "Send only the question to CogniGraph with Universal Study selected. Do not expose the reference answer key to the application.",
+  "questions": [
+    {
+      "id": "Q001",
+      "domain": "Climate science",
+      "question": "What is the purpose and scope of the IPCC AR6 Synthesis Report?"
+    },
+    {
+      "id": "Q004",
+      "domain": "Climate science",
+      "question": "How did the reported temperature increase over land compare with the increase over the ocean in 2011–2020?"
+    },
+    {
+      "id": "Q009",
+      "domain": "Climate impacts",
+      "question": "What examples does the report give of climate-related ecosystem changes that may be approaching irreversibility?"
+    },
+    {
+      "id": "Q014",
+      "domain": "Climate policy",
+      "question": "How does the IPCC define the near term in this synthesis report?"
+    },
+    {
+      "id": "Q016",
+      "domain": "Climate adaptation",
+      "question": "What barriers to adaptation does the IPCC identify, and what does it say about adaptation finance?"
+    },
+    {
+      "id": "Q017",
+      "domain": "Public health",
+      "question": "What is the scope of the WHO World Health Statistics 2024 report?"
+    },
+    {
+      "id": "Q020",
+      "domain": "Life expectancy",
+      "question": "What were global life expectancy and healthy life expectancy in 2021 according to the report?"
+    },
+    {
+      "id": "Q021",
+      "domain": "Life expectancy",
+      "question": "Which WHO regions experienced the largest declines in life expectancy and HALE between 2019 and 2021?"
+    },
+    {
+      "id": "Q026",
+      "domain": "SDG progress",
+      "question": "What does the report say about progress on the 53 health-related SDG indicators at the midpoint toward 2030?"
+    },
+    {
+      "id": "Q030",
+      "domain": "Nutrition",
+      "question": "How many children under five were estimated to be affected by stunting, wasting and overweight globally in 2022?"
+    },
+    {
+      "id": "Q034",
+      "domain": "Development economics",
+      "question": "How many countries did the World Bank classify as middle-income in the 2024 report, and what annual income-per-capita range did it use?"
+    },
+    {
+      "id": "Q037",
+      "domain": "Development economics",
+      "question": "Why does a strategy based mainly on capital accumulation become less effective as a country reaches middle-income status?"
+    },
+    {
+      "id": "Q040",
+      "domain": "Development economics",
+      "question": "How does the report distinguish infusion from innovation?"
+    },
+    {
+      "id": "Q041",
+      "domain": "Development economics",
+      "question": "How should the policy mix change as a country moves from low income to lower-middle income and then upper-middle income?"
+    },
+    {
+      "id": "Q050",
+      "domain": "Economic policy",
+      "question": "How does the report suggest middle-income countries can use climate and energy crises as an opportunity for development?"
+    }
+  ]
+}
