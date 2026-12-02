@@ -1,171 +1,136 @@
-# CogniGraph — Socratic AI Learning Platform
+# CogniGraph
 
-CogniGraph is an AI-powered learning platform designed to help students study from their own course materials. Students can create courses, upload lecture PDFs, ask questions, receive guided explanations, inspect source references, practise with quizzes, review weak topics, and view learning progress.
+**A Socratic AI learning platform for document-grounded, interactive study.**
 
-The project uses a **React + TypeScript frontend** and a **Python FastAPI backend**. The backend connects the user interface to CogniGraph's existing document-ingestion, retrieval-augmented generation (RAG), Socratic tutoring, learning, visualization, and storage modules.
+CogniGraph helps learners study course material through conversational tutoring. It combines PDF ingestion, retrieval-augmented generation (RAG), Socratic dialogue, quizzes, and visual learning features in a full-stack application.
 
-> **Project note:** The React interface and FastAPI API are an integration layer around the existing CogniGraph modules. They do not replace the existing `llm/`, `rag/`, `router/`, `app/`, `storage.py`, `config.py`, ChromaDB data, course uploads, or trained adapter.
+> **Project status:** Final-year project / portfolio demonstration. The evaluation results below are preliminary project-level tests, not an independently validated research benchmark.
 
-## Main capabilities
+## Overview
 
-- **Course management:** Create and select courses.
-- **PDF ingestion:** Upload course PDFs, extract text, split it into chunks, and preserve source/page metadata.
-- **Course-grounded tutoring:** Ask questions and retrieve relevant passages from the selected course.
-- **Socratic learning:** Guide learning with prompts, hints, explanations, and follow-up questions rather than relying only on direct answers.
-- **Source references:** Return source information so students can inspect the supporting course material.
-- **Explain and visualize actions:** Request explanations, charts, diagrams, or concept maps.
-- **Quizzes:** Generate questions, submit answers, and receive feedback.
-- **Revision and weak topics:** Generate revision material and identify topics that may need more practice.
-- **Study planning and progress:** Create study plans and view course-level learning progress.
-- **Conversation and saved-visual history:** Revisit conversations and saved visual outputs.
+Learners can upload course documents and use them as the knowledge source for study conversations. CogniGraph processes the documents, indexes their content, retrieves relevant passages, and uses an LLM to generate course-aware responses. The Socratic tutoring flow is designed to encourage reasoning through guided questions rather than simply returning answers.
+
+## Core features
+
+- **PDF ingestion:** Extracts and processes course documents for retrieval.
+- **Course-scoped RAG:** Uses ChromaDB and BGE-M3 embeddings to retrieve relevant material for a selected course.
+- **Socratic tutoring:** Supports multi-turn learning conversations and guided explanations.
+- **LLM integration:** Configurable LLM backend for response generation.
+- **Quizzes and learning visuals:** Includes quiz and visualization features in the application.
+- **API and web interface:** FastAPI backend with a React, TypeScript, and Vite frontend.
+- **Persistent application data:** SQLite for application records and ChromaDB for vector retrieval.
 
 ## Architecture
 
 ```text
-React + TypeScript + Vite
-          |
-          | HTTP / REST requests
-          v
-     FastAPI API
-       api_main.py
-          |
-          +---- Authentication and course workflows
-          |
-          +---- PDF ingestion
-          |       ingestion/pdf_processor.py
-          |
-          +---- RAG retrieval
-          |       rag/retriever.py
-          |       rag/vectorstore.py
-          |       BGE-M3 embeddings + ChromaDB
-          |
-          +---- Socratic tutoring and LLM integration
-          |       llm/socratic_engine.py
-          |       llm/base.py and model backends
-          |
-          +---- Learning services
-          |       learning.py
-          |       study_schedule.py
-          |
-          +---- Multimodal routing and visualization
-          |       router/
-          |       orchestration/
-          |       visualization/
-          |
-          +---- Structured application storage
-                  storage.py + SQLite
+Learner
+  │
+  ▼
+React + TypeScript + Vite frontend
+  │  HTTP / JSON
+  ▼
+FastAPI backend
+  ├── Authentication and course management
+  ├── PDF ingestion
+  │     └── Text extraction and chunking
+  ├── RAG retrieval
+  │     ├── BGE-M3 embeddings
+  │     └── ChromaDB vector store
+  ├── Socratic tutoring engine
+  ├── LLM backend
+  └── Quiz and visualization features
+        │
+        ▼
+SQLite application database
 ```
 
-### Main technologies
+## Technology stack
 
-| Layer | Technologies |
+| Area | Technologies |
 |---|---|
+| Backend | Python, FastAPI |
 | Frontend | React, TypeScript, Vite |
-| Backend API | Python, FastAPI, Uvicorn |
-| Document processing | PyPDF (`pypdf`) |
-| Embeddings | BGE-M3 (`BAAI/bge-m3`) |
-| RAG / vector storage | LangChain, ChromaDB |
-| Language models | Fine-tuned Llama adapter integration and optional hosted-model integrations |
-| Model adaptation | PEFT / LoRA |
-| Structured data | SQLite |
-| Charts and concept maps | Matplotlib, NetworkX |
-| Diagrams | Mermaid |
+| Retrieval | LangChain integration, ChromaDB |
+| Embeddings | BAAI/bge-m3 |
+| Language model | Configurable hosted or local LLM backend |
+| Database | SQLite |
+| Document processing | PDF ingestion and text chunking |
 
 ## Repository structure
 
 ```text
 CogniGraph/
-├── frontend/                 # React + TypeScript + Vite application
-├── api_main.py               # FastAPI application and API endpoints
-├── app/                      # Existing Streamlit interface
-├── auth.py                   # Authentication helpers for the Streamlit interface
-├── config.py                 # Application, RAG, ingestion, and LLM configuration
-├── storage.py                # SQLite connection and database operations
-├── learning.py               # Quiz, revision, and explanation logic
-├── study_schedule.py         # Study-plan generation
-├── ingestion/                # PDF extraction and chunking
-├── rag/                      # Vector-store and retrieval logic
-├── llm/                      # Socratic engine and LLM integrations
-├── router/                   # Output-mode routing
-├── orchestration/            # Visualization workflow coordination
-├── visualization/            # Charts, diagrams, and concept maps
-├── tests/                    # Automated tests
-├── scripts/                  # Evaluation and utility scripts
-├── adapter/                  # Fine-tuned model adapter artifacts
-├── Cognigraphi Dataset/      # Socratic training / evaluation datasets
-├── data/                     # Runtime data (created/used locally; not committed)
-├── requirements.txt          # Core project dependencies
-├── requirements-api.txt      # FastAPI/API dependencies
-├── start_api.ps1             # Windows PowerShell API starter
-└── start_frontend.ps1        # Windows PowerShell frontend starter
+├── api_main.py                 # FastAPI application and API routes
+├── config.py                   # Application configuration
+├── requirements-api.txt        # Backend dependencies
+├── frontend/                   # React + TypeScript + Vite application
+├── ingestion/                  # Document ingestion pipeline
+├── rag/                        # Embeddings, vector store, retrieval
+├── llm/                        # LLM integration and Socratic tutoring
+├── router/                     # Routing and multimodal logic
+├── adapter/                    # Fine-tuning adapter artifacts, if available
+├── CogniGraph_Phase1_Dataset/  # Retrieval evaluation materials and reports
+├── CogniGraph_Phase4_Answer_Evaluation/
+└── CogniGraph_Phase5_Socratic_Evaluation/
 ```
 
-## Requirements
+Some local runtime data, uploaded course PDFs, private evaluation answer keys, raw evaluation transcripts, and temporary files are intentionally not included in the public repository.
 
-Install the following on the development machine:
+## Run locally
 
-- Python and `pip`
-- Node.js and `npm`
-- Git
-- Git LFS (needed to download the model adapter file tracked with Git LFS)
+### 1. Requirements
 
-The full Python requirements include machine-learning and embedding dependencies. Installing them can take time and may require significant disk space. Model inference speed depends on the backend machine and its available CPU/GPU resources.
+- Python 3.10 or newer (use the version supported by the installed dependencies)
+- Node.js and npm
+- An LLM provider/API key if using a hosted model backend
 
-## Get the project
-
-Clone the repository and download Git LFS objects:
+### 2. Clone the repository
 
 ```powershell
-git clone https://github.com/ikrammir12/CogniGraph-.git
-cd CogniGraph-
-git lfs install
-git lfs pull
+git clone <REPOSITORY-URL>
+cd <REPOSITORY-FOLDER>
 ```
 
-If the repository has already been cloned, run `git lfs pull` from the project root to download the adapter weights.
-
-## Local setup — Windows PowerShell
-
-Run the backend and frontend in **two separate PowerShell terminals**.
-
-### 1. Prepare the Python environment
-
-From the project root:
+### 3. Set up the backend
 
 ```powershell
-py -m venv .venv
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
 python -m pip install -r requirements-api.txt
 ```
 
-If PowerShell blocks virtual-environment activation, use the appropriate execution-policy setting for your machine or activate the environment using another supported shell. Do not delete an existing working `.venv`; reuse it when it already contains the project's dependencies.
-
-### 2. Configure the frontend API URL
-
-Create `frontend/.env.local` with:
+Create a local `.env` file in the project root. For the hosted OpenAI backend used in the current demonstration, the configuration includes:
 
 ```env
-VITE_API_URL=http://127.0.0.1:8000
+COGNIGRAPH_LLM_BACKEND=openai
+COGNIGRAPH_OPENAI_MODEL=gpt-6.1-sol
+COGNIGRAPH_OPENAI_REASONING_EFFORT=low
+OPENAI_API_KEY=your_api_key_here
 ```
 
-The frontend reads this value to send API requests to the local FastAPI server. Keep local environment files and secrets out of Git.
+Use your own API key. Never commit `.env` or paste credentials into issue reports. The backend configuration supports selecting the LLM backend; check `config.py` for the current supported options and defaults.
 
-### 3. Start the backend — Terminal 1
-
-From the project root, with the Python environment activated:
+Start the API from the project root:
 
 ```powershell
 python -m uvicorn api_main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Verify the API health endpoint:
+Health check:
 
-- Health: <http://127.0.0.1:8000/api/health>
-- Interactive API documentation: <http://127.0.0.1:8000/docs>
+```text
+http://127.0.0.1:8000/api/health
+```
 
-### 4. Start the frontend — Terminal 2
+FastAPI documentation (when enabled):
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 4. Set up the frontend
+
+Open a second terminal:
 
 ```powershell
 cd frontend
@@ -173,93 +138,89 @@ npm install
 npm run dev
 ```
 
-Open the local frontend at <http://localhost:5173>.
+Open the local URL printed by Vite in the terminal.
 
-`npm install` is needed when setting up the frontend or after its dependency manifest changes. For later runs, start the backend and run `npm run dev` from `frontend/`.
+### 5. Use the application
 
-### Optional: build the frontend
+1. Register or sign in.
+2. Create or select a course.
+3. Upload the course PDF material.
+4. Allow the ingestion pipeline to process and index the documents.
+5. Start a course conversation and explore the tutoring, quiz, and visualization features available in the interface.
 
-From the `frontend/` directory:
+## Evaluation summary
 
-```powershell
-npm run build
-```
+The project was evaluated using a small set of course-based questions and multi-turn tutoring scenarios. These results are useful as portfolio evidence, but they should be interpreted within the limits of the evaluation design.
 
-The production build is generated in `frontend/dist/`.
+### Retrieval evaluation
 
-## Database and runtime data
+| Metric | Result |
+|---|---:|
+| Evaluation questions | 50 |
+| Top-k | 5 |
+| Document-level Hit Rate@5 | **100.0%** |
+| Document-level Precision@5 | **96.8%** |
+| Document-level MRR | **1.00** |
 
-CogniGraph uses two different storage systems:
+The retrieval benchmark covered three subject areas: climate science, public health, and development economics. These are **document-level source retrieval metrics**. They do not establish exact passage-level relevance or answer correctness. Page-level metrics were excluded because PDF page-offset alignment had not been verified.
 
-- **SQLite:** Stores structured application records such as users, courses, conversations, messages, quiz attempts, study plans, and progress. Database operations are managed through `storage.py`.
-- **ChromaDB:** Stores document chunks, embeddings, and source metadata for semantic retrieval. The vector-store integration is in `rag/vectorstore.py`.
+### Answer-generation evaluation
 
-The application uses course identifiers to select course-specific vector collections. SQLite and ChromaDB are separate stores; they do not share relational foreign-key constraints.
+| Metric | Mean score (out of 5) |
+|---|---:|
+| Correctness | **4.20** |
+| Groundedness | **4.67** |
+| Relevance | **4.53** |
 
-Runtime data is kept under `data/` (including SQLite, ChromaDB persistence, uploads, and saved visualizations, depending on the configured paths). Runtime databases and uploaded user files are intentionally excluded from the Git repository. Back them up separately when needed.
+This evaluation used 15 questions. Scores were produced by an automated LLM judge using the same configured model backend as generation, so they are preliminary estimates and may contain evaluator bias. They are not independent human ratings.
 
-## Model configuration
+### Socratic tutoring evaluation
 
-LLM configuration is centralized in `config.py`. The selected backend and model paths can be controlled through environment variables, including:
+| Dimension | Score (out of 5) |
+|---|---:|
+| Guided learning | **4** |
+| Question quality | **3** |
+| Misconception handling | **3** |
+| Adaptive guidance | **5** |
+| Course grounding | **2** |
+| Mean overall score | **3.2** |
 
-| Variable | Purpose |
-|---|---|
-| `COGNIGRAPH_LLM_BACKEND` | Selects the configured LLM backend |
-| `COGNIGRAPH_BASE_MODEL` | Base model identifier/path for adapter loading |
-| `COGNIGRAPH_MODEL_PATH` | Local adapter/model path |
-| `COGNIGRAPH_EMBED_MODEL` | Embedding model identifier |
-| `COGNIGRAPH_RAG_THRESHOLD` | Retrieval relevance threshold |
+The run completed five three-turn scenarios (15 learner turns). Each dimension was represented by a small scenario set, so these scores are exploratory indicators rather than broad pedagogical validation. Course grounding and question quality were identified as improvement areas.
 
-The repository includes a fine-tuned adapter artifact tracked using Git LFS. A local machine must have the correct base model available and `COGNIGRAPH_MODEL_PATH` configured to a valid path. Model loading and inference can be resource-intensive. Optional hosted-model integrations require the relevant provider credentials to be configured securely; never commit API keys or `.env` files.
+## Model and inference notes
 
-## API overview
+A fine-tuned Llama 3.2 3B LoRA adapter was prepared as a separate project artifact/experiment. **It is not the active inference model in the current hosted-backend demonstration.** The current live demo uses the LLM backend selected in the local configuration (OpenAI in the evaluated run). Do not interpret the presence of the adapter files as evidence that the deployed application is currently serving responses from that adapter.
 
-The FastAPI application is defined in `api_main.py`. Main route groups include:
+## Screenshots and evidence
 
-| Route | Purpose |
-|---|---|
-| `POST /api/auth/register` | Register a user |
-| `POST /api/auth/login` | Log in |
-| `GET /api/courses` / `POST /api/courses` | List and create courses |
-| `POST /api/courses/{course_id}/upload` | Upload a course PDF |
-| `POST /api/chat` | Send a tutoring question |
-| `POST /api/actions/explain` | Request an explanation |
-| `POST /api/actions/visualize` | Request a visualization |
-| `POST /api/quiz/question` | Generate a quiz question |
-| `POST /api/quiz/answer` | Submit a quiz answer |
-| `POST /api/revision` | Generate revision material |
-| `GET /api/courses/{course_id}/weak-topics` | Retrieve weak-topic information |
-| `GET /api/courses/{course_id}/dashboard` | Retrieve course progress data |
+The repository includes selected retrieval-evaluation visuals and reports. For example:
 
-For the complete request and response schemas, run the API and open `/docs`.
+![RAG retrieval evaluation dashboard](CogniGraph_Phase1_Dataset/CogniGraph_RAG_Retrieval_Dashboard.png)
 
-## Tests and validation
+![Example retrieval result](CogniGraph_Phase1_Dataset/CogniGraph_Retrieval_Example_Q003.png)
 
-The repository includes tests for areas such as ingestion/storage, retrieval, grounding, learning, quizzes, Socratic tutoring, routing, and visualization.
+Additional evaluation summaries are available in the Phase 4 and Phase 5 evaluation folders.
 
-Run the project tests from the root after installing the dependencies:
+## Limitations and future improvements
 
-```powershell
-python -m pytest
-```
+- Improve source/page alignment and passage-level retrieval evaluation.
+- Improve Socratic question quality and consistency of course-grounded responses.
+- Add broader human review of generated answers and tutoring sessions.
+- Expand test coverage for quiz and visualization workflows.
+- Measure API latency and reliability under a defined test workload.
 
-Some tests or workflows may depend on local model files, runtime data, external model services, or environment configuration. Confirm those prerequisites before interpreting a test failure as a code defect.
+## Security and data handling
 
-## Known limitations and security notes
+- Keep API keys and secrets in a local `.env` file.
+- Do not commit user credentials, private answer keys, raw conversation transcripts, local databases, or uploaded course documents.
+- Review document copyright and redistribution permissions before sharing source PDFs.
 
-- The React frontend does not make model inference faster; response time depends on the configured model backend and hardware or hosted service.
-- The current API uses an in-memory token/session map for local single-process development. It is not suitable as-is for a public production deployment. Use persistent secure sessions or JWT-based authentication before production.
-- Configure HTTPS, restrictive CORS origins, secret management, access controls, rate limits, and durable storage before exposing the API publicly.
-- Mermaid diagrams render in the frontend. Chart and concept-map images are generated by backend visualization modules.
-- The image-generation module is a placeholder and does not currently provide a connected image-generation service.
-- Fine-tuning artifacts in the repository do not, by themselves, establish that a training run has been fully evaluated. Report training metrics only when supported by verified experiment records.
-- This repository is an academic project and should be tested and security-reviewed before production use.
+## Author
 
-## Contributing / development workflow
+**Ikram**  
+BS Computer Science  
+University of Azad Jammu and Kashmir
 
-1. Create a feature branch for a change.
-2. Keep frontend, API, retrieval, and storage responsibilities separated.
-3. Add or update tests for changed behaviour.
-4. Do not commit `.venv/`, `node_modules/`, `.env` files, runtime databases, uploaded private PDFs, or ChromaDB persistence files.
-5. Use Git LFS for large model artifacts tracked by the repository.
+---
 
+*CogniGraph was developed as a final-year project to explore retrieval-augmented generation and Socratic AI tutoring for interactive learning.*
